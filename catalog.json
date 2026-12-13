@@ -25,6 +25,31 @@
       ],
       "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-pravovi-znannia/",
       "cover": "cover-2026-001.svg"
+    },
+    {
+      "id": "VIS-2026-002",
+      "number": 2,
+      "year": 2026,
+      "schoolYear": "2026/2027",
+      "semester": "І",
+      "month": 12,
+      "title": "Тиждень іноземних мов «Languages Open the World»",
+      "type": "Спеціальний",
+      "category": "Іноземні мови",
+      "start": "2026-11-30",
+      "end": "2026-12-04",
+      "publishedAt": "2026-12-13",
+      "version": "v1.0",
+      "status": "Опубліковано",
+      "days": 5,
+      "events": 8,
+      "teachers": 2,
+      "keywords": [
+        "англійська мова",
+        "іноземні мови"
+      ],
+      "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-inozemni-movy/",
+      "cover": "cover-2026-002.svg"
     }
   ]
 }
