@@ -14,6 +14,7 @@ def build(root):
         i=json.loads(p.read_text(encoding='utf-8'))
         if i['id'] in seen: raise ValueError('duplicate metadata id')
         seen.add(i['id'])
+        if i['status'] not in ('Опубліковано','Чернетка','На погодженні'): raise ValueError('invalid metadata status')
         if i['status']!='Опубліковано' and i['id'] in issues: raise ValueError('existing publication removal requires manual review')
         if i['status']=='Опубліковано':
             if unquote(i['url'].removeprefix(BASE)).rstrip('/') != p.parent.relative_to(root).as_posix(): raise ValueError('metadata path mismatch')
@@ -31,7 +32,8 @@ def build(root):
         if i['publishedAt'] is not None: datetime.date.fromisoformat(i['publishedAt'])
         if not isinstance(i['keywords'],list) or not all(isinstance(x,str) for x in i['keywords']): raise ValueError('keywords')
         if i['status']!='Опубліковано': raise ValueError('status')
-        if not i['url'].startswith(BASE): raise ValueError('url')
+        if not re.fullmatch(re.escape(BASE)+r'\d{4}/[a-z0-9-]+/',i['url']): raise ValueError('url')
+        if not re.fullmatch(r'[\w-]+\.svg',i['cover'],flags=re.ASCII): raise ValueError('cover path')
         rel=unquote(i['url'][len(BASE):]); target=root/rel/'index.html'; cover=root/i['cover']
         for f in (target,cover):
             if not f.resolve().is_relative_to(root.resolve()) or not f.is_file(): raise ValueError(f'missing or unsafe {f}')
