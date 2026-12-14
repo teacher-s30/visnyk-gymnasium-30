@@ -1,0 +1,25 @@
+{
+  "id": "VIS-2026-001",
+  "number": 1,
+  "year": 2026,
+  "schoolYear": "2026/2027",
+  "semester": "І",
+  "month": 12,
+  "title": "Тиждень правових знань і прав людини",
+  "type": "Спеціальний",
+  "category": "Правова освіта та громадянська свідомість",
+  "start": "2026-12-07",
+  "end": "2026-12-11",
+  "publishedAt": null,
+  "version": "v1.19",
+  "status": "Опубліковано",
+  "days": 5,
+  "events": 10,
+  "teachers": 3,
+  "keywords": [
+    "права людини",
+    "правова освіта"
+  ],
+  "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-pravovi-znannia/",
+  "cover": "cover-2026-001.svg"
+}
