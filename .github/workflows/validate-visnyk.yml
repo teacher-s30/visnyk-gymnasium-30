@@ -1,7 +1,7 @@
 name: Validate Visnyk
 on:
   push:
-    branches: [feature/visnyk-1.0]
+    branches: [feature/visnyk-1.0, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -12,7 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - run: python3 scripts/catalog.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.12'
+      - run: python scripts/catalog.py
+      - run: python -m unittest discover -s tests
+      - run: node --test tests/portal.test.cjs
