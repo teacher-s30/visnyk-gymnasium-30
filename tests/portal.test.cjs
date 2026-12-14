@@ -21,3 +21,16 @@ test('invalid seed fails closed',()=>{for(const seed of ['{',JSON.stringify({sch
 test('calendar dates',()=>{const p=portal();for(const d of ['2026-02-29','2026-04-31','2026-13-01'])assert.equal(p.run('validDate('+JSON.stringify(d)+')'),false);assert.equal(p.run('validDate("2024-02-29")'),true)});
 test('refresh preserves combined filters',()=>{const p=portal();p.el('year').value='2026';p.el('category').value='Іноземні мови';p.el('search').value='Languages';p.run('init(JSON.parse($("seed").textContent))');assert.equal(p.el('category').value,'Іноземні мови');assert.match(p.el('count').textContent,/1 із 2/)});
 test('sort oldest and newest',()=>{const p=portal();p.el('sort').value='old';p.run('render()');assert.ok(p.el('cards').innerHTML.indexOf('Тиждень правових')<p.el('cards').innerHTML.indexOf('Languages'));p.el('sort').value='new';p.run('render()');assert.ok(p.el('cards').innerHTML.indexOf('Languages')<p.el('cards').innerHTML.indexOf('Тиждень правових'))});
+
+async function remotePortal(fetcher){
+ const elements=new Map(), notices=[];
+ const document={getElementById(id){if(!elements.has(id))elements.set(id,{value:'',innerHTML:'',textContent:id==='seed'?seed:'',addEventListener(){},before(n){notices.push(n.textContent)}});return elements.get(id)},createElement(){return {setAttribute(){},textContent:''}}};
+ const context=vm.createContext({document,location:{protocol:'https:'},fetch:fetcher});
+ vm.runInContext(js,context);
+ await new Promise(resolve=>setImmediate(resolve));
+ return {notices,count:document.getElementById('count').textContent};
+}
+test('network failure preserves seed',async()=>{const p=await remotePortal(async()=>{throw Error('offline')});assert.match(p.count,/2 із 2/);assert.equal(p.notices.length,1)});
+test('HTTP failure preserves seed',async()=>{const p=await remotePortal(async()=>({ok:false}));assert.match(p.count,/2 із 2/);assert.equal(p.notices.length,1)});
+test('invalid remote catalog preserves seed',async()=>{const p=await remotePortal(async()=>({ok:true,json:async()=>({schemaVersion:1,issues:[{}]})}));assert.match(p.count,/2 із 2/);assert.equal(p.notices.length,1)});
+test('valid remote catalog replaces seed',async()=>{const data=JSON.parse(seed);data.issues.pop();const p=await remotePortal(async()=>({ok:true,json:async()=>data}));assert.match(p.count,/1 із 1/);assert.equal(p.notices.length,0)});
