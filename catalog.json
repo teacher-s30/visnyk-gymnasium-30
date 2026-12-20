@@ -1,12 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "issues": [
     {
-      "id": "VIS-2026-001",
       "number": 1,
-      "year": 2026,
-      "schoolYear": "2026/2027",
-      "semester": "І",
       "month": 12,
       "title": "Тиждень правових знань і прав людини",
       "type": "Спеціальний",
@@ -15,41 +11,74 @@
       "end": "2026-12-11",
       "publishedAt": null,
       "version": "v1.19",
-      "status": "Опубліковано",
       "days": 5,
       "events": 10,
       "teachers": 3,
+      "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-pravovi-znannia/",
+      "cover": "cover-2026-001.svg",
       "keywords": [
         "права людини",
         "правова освіта"
       ],
-      "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-pravovi-znannia/",
-      "cover": "cover-2026-001.svg"
-    },
-    {
-      "id": "VIS-2026-002",
-      "number": 2,
+      "id": "VIS-2026-001",
       "year": 2026,
       "schoolYear": "2026/2027",
       "semester": "І",
-      "month": 12,
-      "title": "Тиждень іноземних мов «Languages Open the World»",
-      "type": "Спеціальний",
-      "category": "Іноземні мови",
+      "status": "Опубліковано"
+    },
+    {
+      "number": 2,
+      "month": 11,
+      "title": "Тиждень іноземних мов",
+      "type": "Тематичний",
+      "category": "Предметні тижні та декади",
       "start": "2026-11-30",
       "end": "2026-12-04",
-      "publishedAt": "2026-12-13",
-      "version": "v1.0",
-      "status": "Опубліковано",
+      "publishedAt": "2026-12-14",
+      "version": "r19",
       "days": 5,
-      "events": 8,
-      "teachers": 2,
+      "events": 5,
+      "teachers": 1,
+      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/тиждень-іноземних-мов",
+      "cover": "cover-2026-002.svg",
       "keywords": [
+        "іноземні мови",
         "англійська мова",
-        "іноземні мови"
+        "Languages Open the World"
       ],
-      "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-inozemni-movy/",
-      "cover": "cover-2026-002.svg"
+      "id": "VIS-2026-002",
+      "year": 2026,
+      "schoolYear": "2026/2027",
+      "semester": "І",
+      "status": "Опубліковано"
+    },
+    {
+      "number": 3,
+      "month": 12,
+      "title": "Щотижневий дайджест № 1",
+      "type": "Щотижневий дайджест",
+      "category": "Освітні заходи",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "publishedAt": "2026-12-20",
+      "version": "r1.6",
+      "days": 7,
+      "events": 7,
+      "teachers": null,
+      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/14-20-грудня-2026-року",
+      "cover": null,
+      "keywords": [
+        "МАН",
+        "доброчесність",
+        "профорієнтація",
+        "рівність",
+        "безпека"
+      ],
+      "id": "VIS-2026-003",
+      "year": 2026,
+      "schoolYear": "2026/2027",
+      "semester": "І",
+      "status": "Опубліковано"
     }
   ]
 }
