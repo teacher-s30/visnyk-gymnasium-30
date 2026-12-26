@@ -17,8 +17,14 @@ class CatalogTests(unittest.TestCase):
  def test_private_field(self):self.reject(drive='private')
  def test_duplicate(self):self.reject(url=self.data['issues'][1]['url'])
  def test_missing(self):
-  self.data['issues'].pop();self.save()
-  with self.assertRaises(ValueError):build(self.root)
+  original=self.data['issues'][:]
+  for required_id in ('VIS-2026-001','VIS-2026-002','VIS-2026-003'):
+   with self.subTest(required_id=required_id):
+    self.data['issues']=[i for i in original if i['id']!=required_id];self.save()
+    with self.assertRaisesRegex(ValueError,'historical issue missing'):build(self.root)
+ def test_optional_new_issues(self):
+  self.data['issues']=[i for i in self.data['issues'] if i['id'] in ('VIS-2026-001','VIS-2026-002','VIS-2026-003')];self.save()
+  self.assertEqual(build(self.root),self.data)
  def test_old_metadata_not_authoritative(self):
   p=self.root/'2026/12-inozemni-movy/issue.json';p.write_text('{}');self.assertEqual(build(self.root),self.data)
  def test_encoded_traversal(self):self.reject(url='https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/%2e%2e')
