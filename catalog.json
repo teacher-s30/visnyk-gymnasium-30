@@ -2,7 +2,11 @@
   "schemaVersion": 2,
   "issues": [
     {
+      "id": "VIS-2026-001",
       "number": 1,
+      "year": 2026,
+      "schoolYear": "2026/2027",
+      "semester": "І",
       "month": 12,
       "title": "Тиждень правових знань і прав людини",
       "type": "Спеціальний",
@@ -11,23 +15,23 @@
       "end": "2026-12-11",
       "publishedAt": null,
       "version": "v1.19",
+      "status": "Опубліковано",
       "days": 5,
       "events": 10,
       "teachers": 3,
-      "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-pravovi-znannia/",
-      "cover": "cover-2026-001.svg",
       "keywords": [
         "права людини",
         "правова освіта"
       ],
-      "id": "VIS-2026-001",
+      "url": "https://teacher-s30.github.io/visnyk-gymnasium-30/2026/12-pravovi-znannia/",
+      "cover": "cover-2026-001.svg"
+    },
+    {
+      "id": "VIS-2026-002",
+      "number": 2,
       "year": 2026,
       "schoolYear": "2026/2027",
       "semester": "І",
-      "status": "Опубліковано"
-    },
-    {
-      "number": 2,
       "month": 11,
       "title": "Тиждень іноземних мов",
       "type": "Тематичний",
@@ -36,24 +40,24 @@
       "end": "2026-12-04",
       "publishedAt": "2026-12-14",
       "version": "r19",
+      "status": "Опубліковано",
       "days": 5,
       "events": 5,
       "teachers": 1,
-      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/тиждень-іноземних-мов",
-      "cover": "cover-2026-002.svg",
       "keywords": [
         "іноземні мови",
         "англійська мова",
         "Languages Open the World"
       ],
-      "id": "VIS-2026-002",
+      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/тиждень-іноземних-мов",
+      "cover": "cover-2026-002.svg"
+    },
+    {
+      "id": "VIS-2026-003",
+      "number": 3,
       "year": 2026,
       "schoolYear": "2026/2027",
       "semester": "І",
-      "status": "Опубліковано"
-    },
-    {
-      "number": 3,
       "month": 12,
       "title": "Щотижневий дайджест № 1",
       "type": "Щотижневий дайджест",
@@ -62,11 +66,10 @@
       "end": "2026-12-20",
       "publishedAt": "2026-12-20",
       "version": "r1.6",
+      "status": "Опубліковано",
       "days": 7,
       "events": 7,
       "teachers": null,
-      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/14-20-грудня-2026-року",
-      "cover": null,
       "keywords": [
         "МАН",
         "доброчесність",
@@ -74,11 +77,36 @@
         "рівність",
         "безпека"
       ],
-      "id": "VIS-2026-003",
+      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/14-20-грудня-2026-року",
+      "cover": null
+    },
+    {
+      "id": "VIS-2026-004",
+      "number": 4,
       "year": 2026,
       "schoolYear": "2026/2027",
       "semester": "І",
-      "status": "Опубліковано"
+      "month": 12,
+      "title": "Щотижневий дайджест № 2",
+      "type": "Щотижневий дайджест",
+      "category": "Освітні заходи",
+      "start": "2026-12-21",
+      "end": "2026-12-25",
+      "publishedAt": "2026-12-26",
+      "version": "r1.6",
+      "status": "Опубліковано",
+      "days": 5,
+      "events": 9,
+      "teachers": null,
+      "keywords": [
+        "Різдво",
+        "МАН",
+        "українські традиції",
+        "екскурсії",
+        "зимові канікули"
+      ],
+      "url": "https://sites.google.com/school30.ukr.education/visnyk-gymnasium-30/21-25-грудня-2026-року",
+      "cover": null
     }
   ]
 }
